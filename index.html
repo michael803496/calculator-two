@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="./calculator.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: linear-gradient(to bottom, rgba(116, 12, 12, 0.801), #0e1072b0)
+}
+
+.wrapper {
+    color: #fff;
+    border-radius: 10px;
+    background-color: #202020;
+    height: auto;
+    min-width: 314px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    outline: thin solid #5a6471;
+}
+
+.headd {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* border: thin solid green; */
+    padding: 10px;
+}
+
+.headd div {
+    /* border: thin solid red; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.headd p {
+    display: inline;
+    font-size: 20px;
+    font-weight: 550;
+}
+
+.showw {
+    width: 100%;
+    padding: 0px 8px 0px 10px;
+    /* border: thin solid white; */
+    text-align: right;
+}
+
+.showw11 {
+    width: 100%;
+    padding: 30px 8px 0px 0px;
+    /* border: thin solid white; */
+    text-align: right;
+}
+
+.showw11 span {
+    opacity: 80%;
+    font-weight: 200;
+    font-size: 14px;
+}
+
+.showw span {
+    font-size: 50px;
+}
+
+.mainn {
+    /* border: thin solid purple; */
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+}
+
+.mainn span {
+    font-size: smaller;
+    color: #cfccccb5;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+    display: flex;
+    width: 20%;
+    padding: 10px 0 10px 0;
+}
+
+.col {
+    color: white !important;
+}
+
+.col:hover {
+    background-color: #48484866;
+    border-radius: 5px;
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    /* gap: 5px; */
+    height: 60vh;
+    /* background-color: pink; */
+}
+
+.pick {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 20%;
+    /* background-color: yellow; */
+
+}
+
+.pick>span {
+    /* padding: 20px 40px; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: blue; */
+    border-radius: 5px;
+    width: 24%;
+    height: 95%;
+    border: thin solid rgb(61, 62, 63);
+    cursor: default;
+    font-size: 16px;
+    /* padding: 10px 0; */
+}
+
+.first {
+    background-color: #323232;
+}
+
+.second {
+    background-color: #3b3b3b;
+}
+
+.first:hover {
+    background-color: #3b3b3b;
+}
+
+.second:hover {
+    background-color: #323232;
+}
+
+.third {
+    background-color: #db9fe5;
+    color: black;
+}
+
+.third:hover {
+    opacity: 80%;
+}
+
+@media (min-height: 600px) {
+    .wrapper {
+        height: 80vh;
+    }
+
+    body {
+        background-color: aqua;
+    }
+}
+
+@media (min-height: 1000px) {
+    .wrapper {
+        height: 70vh;
+    }
+
+    body {
+        background-color: rgb(255, 0, 221);
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="headd">
+            <div>
+                <span class="material-symbols-outlined">
+                    menu
+                </span>
+                <p>Standard</p>
+                <span class="material-symbols-outlined">
+                    view_quilt
+                </span>
+            </div>
+            <div><span class="material-symbols-outlined">
+                    timer
+                </span></div>
+        </div>
+        <div class="showw11">
+            <span id="thisOne"></span>
+        </div>
+        <div class="showw">
+            <span id="showMe">0</span>
+        </div>
+        <div class="mainn">
+            <span>MC</span>
+            <span>MR</span>
+            <span class="col">M+</span>
+            <span class="col">M-</span>
+            <span class="col">MS</span>
+            <span>M▾</span>
+        </div>
+        <div class="box">
+            <div class="pick">
+                <span class="first">%</span>
+                <span class="first" onclick="clearAll()">CE</span>
+                <span class="first" onclick="clearAll()">C</span>
+                <span class="first"><span class="material-symbols-outlined">
+                        backspace
+                    </span></span>
+            </div>
+            <div class="pick">
+                <span class="first">1/x</span>
+                <span class="first" onclick="theOperator('²')">x²</span>
+                <span class="first">√</span>
+                <span class="first" onclick="theOperator('÷')"><span class="material-symbols-outlined">
+                        align_center
+                    </span></span>
+            </div>
+            <div class="pick">
+                <span class="second" onclick="press(7)">7</span>
+                <span class="second" onclick="press(8)">8</span>
+                <span class="second" onclick="press(9)">9</span>
+                <span class="first" onclick="theOperator('x')"><span class="material-symbols-outlined">
+                        close
+                    </span></span>
+            </div>
+            <div class="pick">
+                <span class="second" onclick="press(4)">4</span>
+                <span class="second" onclick="press(5)">5</span>
+                <span class="second" onclick="press(6)">6</span>
+                <span class="first" onclick="theOperator('-')"><span class="material-symbols-outlined">
+                        remove
+                    </span></span>
+            </div>
+            <div class="pick">
+                <span class="second" onclick="press(1)">1</span>
+                <span class="second" onclick="press(2)">2</span>
+                <span class="second" onclick="press(3)">3</span>
+                <span class="first" onclick="theOperator('+')"><span class="material-symbols-outlined">
+                        add
+                    </span></span>
+            </div>
+            <div class="pick">
+                <span class="second">+/-</span>
+                <span class="second" onclick="press(0)">0</span>
+                <span class="second" onclick="press('.')">.</span>
+                <span class="third" onclick="calculate()">=</span>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const showMe = document.getElementById('showMe');
+
+function clearAll() {
+    showMe.innerText = 0;
+    thisOne.innerText = "";
+    firstPart = "";
+    secondPart = "";
+    operator = "";
+}
+
+let firstPart = "";
+let secondPart = "";
+let operator = "";
+
+function press(a) {
+    if (operator === "") {
+        firstPart = firstPart + a;
+        // thisOne.innerText = firstPart;
+        showMe.innerText = firstPart;
+    }
+    else {
+        secondPart = secondPart + a;
+        thisOne.innerText = firstPart + operator;
+        showMe.innerText = secondPart;
+    }
+}
+
+function theOperator(op) {
+    if (showMe.innerText == firstPart) {
+        operator = op;
+        thisOne.innerText = firstPart + operator;
+        showMe.innerText = firstPart;
+    }
+}
+
+function calculate() {
+    let answer;
+    const num1 = Number(firstPart);
+    const num2 = Number(secondPart);
+    if (thisOne.innerText == firstPart + operator) {
+        if (operator === "+") {
+            answer = num1 + num2;
+        }
+        else if (operator === "-" ) {
+            answer = num1 - num2;
+        }
+        else if (operator === "x") {
+            answer = num1 * num2;
+        }
+        else if (operator === "÷") {
+            answer = num1 / num2;
+        }
+        else if (operator === "²") {
+            answer = num1 * num1
+        }
+
+        showMe.innerText = answer;
+        thisOne.innerText = firstPart + operator + secondPart + "=";
+
+        firstPart = "";
+        secondPart = "";
+        operator = "";
+    }
+}
+    </script>
+</body>
+
+</html>
